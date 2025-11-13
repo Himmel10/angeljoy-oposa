@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Medical Cross Icon -->
+  <g id="cross-icon" transform="translate(30, 30)">
+    <!-- Circle background -->
+    <circle cx="0" cy="0" r="22" fill="url(#logoGrad)"/>
+    <!-- Medical Cross - Vertical -->
+    <rect x="-2" y="-14" width="4" height="28" fill="#fff" rx="2"/>
+    <!-- Medical Cross - Horizontal -->
+    <rect x="-14" y="-2" width="28" height="4" fill="#fff" rx="2"/>
+  </g>
+  
+  <!-- NURSE Text -->
+  <text x="65" y="55" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="url(#logoGrad)" letter-spacing="2">NURSE</text>
+</svg>

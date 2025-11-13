@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Angel Joy Oposa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: clamp(1.8em, 5vw, 2.5em);
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: clamp(0.9em, 3vw, 1.1em);
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #333;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left { display:flex; align-items:center; gap:12px }
+        .nav-links { display:flex; align-items:center }
+        .nav-links a { color: white; text-decoration: none; padding: 12px 15px; display:inline-block; transition: background 0.3s; border-right:1px solid #555; font-size: clamp(0.8em,2vw,1em); }
+        .nav-links a:last-child { border-right: none }
+        .nav-links a:hover, .nav-links a:active { background: #0d47a1 }
+        .logo { max-width:60px; height:auto; display:block }
+        .nav-toggle { display:none; background:transparent; border:none; color:white; cursor:pointer; padding:10px }
+        /* Animated hamburger -> X */
+        .hamburger {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        .hamburger::before { top: -7px; }
+        .hamburger::after { top: 7px; }
+
+        .nav-toggle.open .hamburger { background: transparent; }
+        .nav-toggle.open .hamburger::before { transform: translateY(7px) rotate(45deg); }
+        .nav-toggle.open .hamburger::after { transform: translateY(-7px) rotate(-45deg); }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .about-header {
+            color: #0d47a1;
+            margin-bottom: 30px;
+            font-size: clamp(1.5em, 5vw, 2em);
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+        
+        .about-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .about-image-container {
+            text-align: center;
+            order: 2;
+        }
+        
+        .about-intro {
+            background: #f0f4ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #0d47a1;
+            order: 1;
+        }
+        
+        .about-intro p {
+            font-size: clamp(0.95em, 2vw, 1em);
+            line-height: 1.8;
+        }
+        
+        .profile-image-container {
+            text-align: center;
+            margin: 0;
+        }
+        
+        .profile-image {
+            max-width: 100%;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border: 3px solid #0d47a1;
+        }
+        
+        .section-title {
+            color: #0d47a1;
+            font-size: clamp(1.3em, 4vw, 1.8em);
+            margin: 35px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+        
+        .personal-info-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+            background: #f9f9f9;
+            font-size: clamp(0.85em, 2vw, 1em);
+        }
+        
+        .personal-info-table th {
+            background: #0d47a1;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .personal-info-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+            word-wrap: break-word;
+        }
+        
+        .personal-info-table tr:hover {
+            background: #efefef;
+        }
+        
+        .highlights {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .highlight-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+            font-size: clamp(0.9em, 2vw, 1em);
+        }
+        
+        .emphasis {
+            color: #0d47a1;
+            font-weight: bold;
+        }
+        
+        .italic-text {
+            font-style: italic;
+            color: #666;
+            font-size: clamp(0.95em, 2vw, 1.1em);
+        }
+        
+        .contact-section {
+            background: #e3f2fd;
+            padding: 20px 15px;
+            border-radius: 5px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .contact-section h3 {
+            font-size: clamp(1.2em, 4vw, 1.5em);
+            margin-bottom: 15px;
+        }
+        
+        .contact-section p {
+            font-size: clamp(0.9em, 2vw, 1em);
+            margin-bottom: 10px;
+        }
+        
+        .contact-section a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            padding: 8px 12px;
+            transition: all 0.3s;
+        }
+        
+        .contact-section a:hover,
+        .contact-section a:active {
+            text-decoration: underline;
+            transform: scale(1.05);
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 30px;
+            font-size: clamp(0.8em, 2vw, 0.95em);
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .about-section {
+            margin-bottom: 30px;
+        }
+        
+        .about-section h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+            font-size: clamp(1.2em, 4vw, 1.5em);
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .about-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+            font-size: clamp(0.9em, 2vw, 1em);
+        }
+        
+    @media (max-width: 768px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .about-image-container {
+                order: 1;
+            }
+            
+            .about-intro {
+                order: 2;
+                padding: 20px;
+            }
+            
+            .profile-image {
+                max-width: 280px;
+            }
+
+            .nav-links {
+                display: none;
+                width: auto;
+                position: absolute;
+                right: 0;
+                top: 55px;
+                flex-direction: column;
+                background: #333;
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .about-hero {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-bottom: 25px;
+            }
+            
+            .about-intro {
+                padding: 15px;
+            }
+            
+            .profile-image {
+                max-width: 250px;
+            }
+            
+            .section-title {
+                margin: 20px 0 12px 0;
+            }
+            
+            .about-section {
+                margin-bottom: 20px;
+            }
+            
+            .about-section p {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <a href="index.html" class="brand" aria-label="Angel Joy Oposa - Home">
+                    <img src="logo.svg" alt="Angel Joy Logo" class="logo">
+                </a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html"><strong>About Me</strong></a>
+                <a href="gallery.html">Photo Gallery</a>
+                <a href="links.html">My Links</a>
+                <a href="guestbook.html">Guestbook</a>
+            </div>
+        </nav>
+        
+        <div class="main-content">
+            <h2 class="about-header">About Me</h2>
+            
+            <div class="about-hero">
+                <div class="about-image-container">
+                    <img src="profile.jpg" alt="Angel Joy Oposa Profile Photo" class="profile-image">
+                </div>
+                <div class="about-intro">
+                    <p><strong>Hi, I'm Angel Joy Oposa</strong>—20 years old, born on March 19, 2005, and currently journeying through my 3rd year as a Bachelor of Science in Nursing student. I'm not just studying to become a nurse—I'm learning how to hold space for pain, healing, and hope. Every IV insertion, every case study, every sleepless night is a step closer to the kind of person I want to be: someone who shows up with both skill and heart.</p>
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h3>My Philosophy & Passions</h3>
+                <p>I've always been drawn to <span class="emphasis">quiet strength</span>. Maybe that's why I love playing <strong>chess</strong>—it's a game of patience, strategy, and knowing when to protect your queen. It reminds me a lot of life, actually. You don't always get to control the board, but you can choose your next move.</p>
+                
+                <p>My favorite colors are <span class="emphasis">blue and black</span>—blue for depth, calm, and the kind of sadness that teaches you something; black for elegance, mystery, and the quiet power of resilience.</p>
+            </div>
+            
+            <div class="about-section">
+                <h3>My Journey & Growth</h3>
+                <p>I'm still becoming. Still learning how to balance compassion with boundaries, ambition with rest, and dreams with reality. But if there's one thing I know for sure, it's this: <span class="emphasis">I was born to care deeply, speak gently, and fight fiercely for the people I love.</span></p>
+                
+                <div class="highlights">
+                    <div class="highlight-item">🎯 Striving to be someone who shows up with both skill and heart</div>
+                    <div class="highlight-item">📚 Every case study and sleepless night brings me closer to my goal</div>
+                    <div class="highlight-item">♟️ Chess teaches me patience, strategy, and intentional decision-making</div>
+                    <div class="highlight-item">💙 Balancing compassion with boundaries in my personal and professional life</div>
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h3>Personal Details</h3>
+                <table class="personal-info-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Full Name</strong></td>
+                            <td>Angel Joy A. Oposa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Age</strong></td>
+                            <td>20 years old</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Date of Birth</strong></td>
+                            <td>March 19, 2005</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Academic Program</strong></td>
+                            <td>Bachelor of Science in Nursing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Current Year Level</strong></td>
+                            <td>3rd Year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Main Interests</strong></td>
+                            <td>Chess, Nature (Beach, Sea, Mountain), Nursing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Favorite Colors</strong></td>
+                            <td>Blue & Black</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Core Values</strong></td>
+                            <td>Resilience, Intentionality, Compassion</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="about-section">
+                <h3>My Motto</h3>
+                <div class="italic-text" style="font-size: 1.1em; margin: 20px 0; padding: 20px; background: #f5f5f5; border-left: 4px solid #0d47a1; border-radius: 5px;">
+                    <p><em>"Every move is intentional. Every pause, a choice. Every heartbeat, a quiet revolution."</em></p>
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h3>My Identity</h3>
+                <p style="font-size: 1.1em; text-align: center; margin: 20px 0;">
+                    <span class="emphasis">Resilient.</span><br>
+                    <span class="emphasis">Intentional.</span><br>
+                    <span class="emphasis">Compassionate.</span>
+                </p>
+            </div>
+            
+            <div class="contact-section">
+                <h3>Get in Touch</h3>
+                <p>Feel free to reach out to me via email:</p>
+                <p><a href="mailto:cyumyum13@gmail.com">📧 cyumyum13@gmail.com</a></p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 Angel Joy Oposa | All Rights Reserved</p>
+            <p>Contact: <a href="mailto:cyumyum13@gmail.com">cyumyum13@gmail.com</a></p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.querySelector('.nav-toggle');
+            const links = document.getElementById('navLinks');
+            if (!btn || !links) return;
+            btn.addEventListener('click', function() {
+                const opened = links.classList.toggle('open');
+                btn.classList.toggle('open');
+                btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+            });
+        });
+    </script>
+</body>
+</html>
